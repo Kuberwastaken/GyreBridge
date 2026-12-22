@@ -2,6 +2,7 @@
 import datetime as dt
 import subprocess, tempfile, sys
 from pathlib import Path
+import os
 from itertools import product
 from cryptography import x509
 from cryptography.exceptions import InvalidSignature
@@ -60,7 +61,7 @@ def main(d):
     must_reject(audit,raw,flip(pk,0),slot,report)
     must_reject(audit,raw[:2592]*4,pk,slot,report)
     print('Python rejected 16 report mutations or wrong inputs',flush=True)
-    cmd=['.lake/build/bin/jury',d/'members',d/'issuer.raw','1']
+    cmd=[os.environ.get('GYRE_JURY', '.lake/build/bin/jury'),d/'members',d/'issuer.raw','1']
     def run(*args,negative=False):
         result=subprocess.run([*cmd,*args],capture_output=True,text=True,timeout=120)
         if negative:

@@ -1,11 +1,12 @@
 """Integration tests against the packaged public pins, without changing the originals."""
 from pathlib import Path
+import os
 from tempfile import TemporaryDirectory
 import shutil, subprocess
 from audit import approvals, require
 
 def call(d, message, expect):
-    cmd = ['.lake/build/bin/jury','evidence/members','evidence/issuer.raw','bundle',d,message]
+    cmd = [os.environ.get('GYRE_JURY', '.lake/build/bin/jury'),'evidence/members','evidence/issuer.raw','bundle',d,message]
     p = subprocess.run(cmd,capture_output=True,text=True,timeout=60)
     if expect:
         require(p.returncode==0,p.stderr)

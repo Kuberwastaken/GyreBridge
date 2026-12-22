@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd "$(dirname "$0")" && pwd)
+bin=$root/bin/linux-x86_64
+help(){
+  cat <<'HELP'
+Gyre Bridge  |  Linux x86-64 research release
+  ./gyre verify                  Check the included signed Wire.lean
+  ./gyre audit                   Check the sample conflict in Lean and Python
+  ./gyre test                    Run the offline regression suite
+  ./gyre demo NEW_DIR [FILE]     Issue, sign and verify a fresh bundle
+  ./gyre jury ARGS...            Pass paths directly to the Lean verifier
+  ./gyre site                    Print the local website location
+HELP
+}
+action=${1:-help}
+shift || true
+case "$action" in
+  help|-h|--help) help; exit 0 ;;
+  site) echo "$root/docs/index.html"; exit 0 ;;
+esac
+if [[ "$(uname -sm)" != "Linux x86_64" ]]; then
+  echo "Prebuilt tools require Linux x86-64. See docs/guide.html for source builds." >&2; exit 1
+fi
+if [[ "$action" == jury ]]; then exec "$bin/jury" "$@"; fi
+export GYRE_JURY="$bin/jury"
+work=
+stage=
+cleanup(){
+  if [[ -n "$work" ]]; then rm -rf -- "$work"; fi
+  if [[ -n "$stage" ]]; then rm -rf -- "$stage"; fi
+}
+trap cleanup EXIT
+setup(){
+  work=$(mktemp -d "${TMPDIR:-$root}/gyre.XXXXXXXX")
+  export TMPDIR="$work"
+}
+verify(){
+  "$bin/jury" "$1/members" "$1/issuer.raw" bundle "$1" "$2"
+  "$bin/replay" "$1"
+}
+audit(){
+  "$bin/jury" conflict/members conflict/issuer.raw 1 audit conflict/report.bin
+  "$bin/helper" audit conflict/members conflict/issuer.raw 1 conflict/report.bin
+}
+case "$action" in
+  verify) verify "$root/evidence" "$root/Wire.lean" ;;
+  audit) cd "$root"; setup; audit ;;
+  test) cd "$root"; setup; verify evidence Wire.lean; audit
+    "$bin/helper" test_bundle
+    "$bin/helper" test_reports ;;
+  demo)
+    if [[ $# -lt 1 || $# -gt 2 ]]; then help; exit 2; fi
+    dir=$1
+    if [[ -e "$dir" || -L "$dir" ]]; then echo "Output exists" >&2; exit 1; fi
+    setup
+    stage=$(mktemp -d -- "$(dirname -- "$dir")/.gyre.XXXXXXXX")
+    shift
+    timeout 120 "$bin/helper" issue "$bin/process" "$stage/public" "$@"
+    verify "$stage/public" "$stage/public/artifact"
+    mv -Tn -- "$stage/public" "$dir"
+    test ! -e "$stage/public"
+    echo "Verified bundle saved to $dir" ;;
+  *) help; exit 2 ;;
+esac

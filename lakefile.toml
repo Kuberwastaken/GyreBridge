@@ -23,3 +23,7 @@ root = "Check"
 
 [[lean_lib]]
 name = "Chain"
+
+[[lean_exe]]
+name = "replay"
+root = "Replay"

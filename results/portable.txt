@@ -1,0 +1,23 @@
+bundle accepted: pinned issuer, two witnessed certificates and signed artifact
+root: DER decoded, TBS and signature matched, release accepted
+root: changed signature, trailing byte and mismatched TBS rejected
+leaf: DER decoded, TBS and signature matched, release accepted
+leaf: changed signature, trailing byte and mismatched TBS rejected
+leaf key extracted from certificate, artifact verified, changed artifact rejected
+verified distinct approvals under member indices 0 1
+Verified common members (0, 1)
+Pinned bundle accepted. Ten substitutions rejected. Six receipts independently verified.
+Python verified 16 quorum pairs and 12 approval sets
+Python rejected 16 report mutations or wrong inputs
+Native Lean and Python produced identical reports for all 16 pairs
+Lean conflict, replay, mutation, and independent wire comparison passed
+root 2224 3309 verified by ml-dsa, fips204, AWS-LC and cryptography
+leaf 2208 3309 verified by ml-dsa, fips204, AWS-LC and cryptography
+Two approvals returned Event::Failed (no signature)
+bundle accepted: pinned issuer, two witnessed certificates and signed artifact
+root: DER decoded, TBS and signature matched, release accepted
+root: changed signature, trailing byte and mismatched TBS rejected
+leaf: DER decoded, TBS and signature matched, release accepted
+leaf: changed signature, trailing byte and mismatched TBS rejected
+leaf key extracted from certificate, artifact verified, changed artifact rejected
+Verified bundle saved to run-portable
