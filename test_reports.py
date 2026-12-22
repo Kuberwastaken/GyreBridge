@@ -60,7 +60,7 @@ def main(d):
     must_reject(audit,raw,flip(pk,0),slot,report)
     must_reject(audit,raw[:2592]*4,pk,slot,report)
     print('Python rejected 16 report mutations or wrong inputs',flush=True)
-    cmd=['lake','env','lean','-s65536','--run','Check.lean',d/'members',d/'issuer.raw','1']
+    cmd=['.lake/build/bin/jury',d/'members',d/'issuer.raw','1']
     def run(*args,negative=False):
         result=subprocess.run([*cmd,*args],capture_output=True,text=True,timeout=120)
         if negative:
@@ -68,6 +68,12 @@ def main(d):
                     result.stderr or result.stdout)
         else:
             require(result.returncode==0,result.stderr or result.stdout)
+    for a,b in product(range(4),repeat=2):
+        wire=d/f'actual{a}{b}'
+        run('compare',d/f'A{a}',d/f'B{b}',wire)
+        require(wire.read_bytes()==(d/f'expected{a}{b}').read_bytes(),'wrong pair')
+        audit(raw,pk,slot,wire.read_bytes())
+    print('Native Lean and Python produced identical reports for all 16 pairs',flush=True)
     run('compare',d/'A3',d/'B2',d/'report.bin')
     proof=(d/'report.bin').read_bytes()
     require(proof==(d/'expected32').read_bytes(),'wire mismatch')
@@ -77,8 +83,16 @@ def main(d):
     require(not (d/'no-report').exists(),'retry misclassified')
     (d/'changed').write_bytes(flip(proof,14011))
     run('audit',d/'changed',negative=True)
-    (d/'A0.votes').write_bytes(flip((d/'A0.votes').read_bytes(),1))
-    run('check',d/'A0',negative=True)
+    file=d/'A0.votes'
+    valid=file.read_bytes()
+    for broken in [flip(valid,1),valid[:-1],valid+b'0',valid[:4628]*3,valid[4628:9256]+valid[:4628]+valid[9256:]]:
+        file.write_bytes(broken)
+        run('check',d/'A0',negative=True)
+    file.write_bytes(valid)
+    for slot_input in ['0','2']:
+        cmd[-1]=slot_input
+        run('audit',d/'report.bin',negative=True)
+    cmd[-1]='1'
     print('Lean conflict, replay, mutation, and independent wire comparison passed')
 
 if __name__=='__main__':

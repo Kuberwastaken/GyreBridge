@@ -1,0 +1,4 @@
+Python verified 16 quorum pairs and 12 approval sets
+Python rejected 16 report mutations or wrong inputs
+Native Lean and Python produced identical reports for all 16 pairs
+Lean conflict, replay, mutation, and independent wire comparison passed
