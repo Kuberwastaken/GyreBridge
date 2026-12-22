@@ -7,3 +7,6 @@ globs = ["Standards.+"]
 name = "Bridge"
 [[lean_lib]]
 name = "Gate"
+
+[[lean_lib]]
+name = "Witness"
