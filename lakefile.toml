@@ -10,3 +10,6 @@ name = "Gate"
 
 [[lean_lib]]
 name = "Witness"
+
+[[lean_lib]]
+name = "Report"

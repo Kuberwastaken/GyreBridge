@@ -117,7 +117,9 @@ fn worker(i: u32) {
                     let mut x = mldsa::Xof::shake256();
                     x.absorb(pk);
                     x.absorb(data);
-                    me.sign(b"GB1", &x.digest64(), &random())
+                    let mut context = vec![71, 66, 50, data[0]];
+                    context.extend(mldsa::Xof::shake256().with(pk).digest32());
+                    me.sign(&context, &x.digest64(), &random())
                 }
             }
             _ => panic!("unknown command"),

@@ -10,10 +10,15 @@ def distinct (r : Roster) : Bool :=
 def issuer (pk : Bytes) : Bytes :=
   [48,130,7,178,48,11,6,9,96,134,72,1,101,3,4,3,18,3,130,7,161,0] ++ pk
 
-def vote (r : Roster) (pk : Bytes) (slot : Byte) (m : Bytes) (i : Id) (s : Bytes) : Bool :=
+def commitment (pk : Bytes) (slot : Byte) (m : Bytes) : Bytes := (H (pk ++ slot :: m) 64).toList
+
+def attest (r : Roster) (pk : Bytes) (slot : Byte) (d : Bytes) (i : Id) (s : Bytes) : Bool :=
   let _ := ML_DSA_87
-  let msg := H (pk ++ slot :: m) 64
-  LengthChecked (fun p σ => ML_DSA.Verify p (BytesToBits msg) σ [71,66,49]) (r i) s == some true
+  let ctx : Bytes := [71,66,50,slot] ++ (H pk 32).toList
+  LengthChecked (fun p σ => ML_DSA.Verify p (BytesToBits d) σ ctx) (r i) s == some true
+
+def vote (r : Roster) (pk : Bytes) (slot : Byte) (m : Bytes) :=
+  attest r pk slot (commitment pk slot m)
 
 /-- IDs are sorted. The omitted member indexes the four possible quorums. -/
 def omitted (v : Bytes) : Option Id :=
