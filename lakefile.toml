@@ -1,5 +1,5 @@
 name = "GyreBridge"
-defaultTargets = ["Gate", "Standards.Fips204.Lemmas"]
+defaultTargets = ["Wire", "Standards.Fips204.Lemmas"]
 [[lean_lib]]
 name = "Standards"
 globs = ["Standards.+"]
@@ -13,3 +13,10 @@ name = "Witness"
 
 [[lean_lib]]
 name = "Report"
+
+[[lean_lib]]
+name = "Wire"
+
+[[lean_exe]]
+name = "jury"
+root = "Check"

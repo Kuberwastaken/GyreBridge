@@ -1,4 +1,4 @@
-import Report
+import Wire
 open Standards Witness
 
 def bytes (file : String) : IO Bytes := do
@@ -6,22 +6,6 @@ def bytes (file : String) : IO Bytes := do
 
 def readCandidate (p : String) : IO Candidate := do
   return ⟨← bytes (p ++ ".tbs"), ← bytes (p ++ ".der"), ← bytes (p ++ ".sig"), ← bytes (p ++ ".votes")⟩
-
-def encodeReport (p : Report) : Bytes :=
-  [BitVec.ofNat 8 p.i.val, BitVec.ofNat 8 p.j.val] ++ p.left ++ p.right ++
-  p.il ++ p.ir ++ p.jl ++ p.jr
-
-def parseReport (b : Bytes) : Option Report := do
-  guard (b.length == 18638)
-  let i ← b[0]?
-  let j ← b[1]?
-  if hi : i.toNat < 4 then
-    if hj : j.toNat < 4 then
-      let part := fun n => (b.drop n).take 4627
-      return ⟨⟨_,hi⟩,⟨_,hj⟩,(b.drop 2).take 64,(b.drop 66).take 64,
-        part 130,part 4757,part 9384,part 14011⟩
-    else none
-  else none
 
 def checked (raw pk : Bytes) (slot : Byte) (name : String) : IO Candidate := do
   let c ← readCandidate name
