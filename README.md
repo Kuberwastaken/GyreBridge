@@ -70,15 +70,105 @@ The last comparison reports the same TBS and creates no file. Suffixes indicate 
 
 ## Source map
 
+Every path a reader is likely to want, and when to open it. All paths are from the repository root.
+
+### Top level
+
 | Location | Role |
 |---|---|
-| rust/gyre/examples/process.rs | Coordinator, bounded pipe frames, four ephemeral workers and a two-approval negative control |
-| issue.py, demo.sh | Certificate assembly, leaf signing and staged publication |
-| Bridge.lean, Gate.lean, Compose.lean | FIPS 204 and RFC 9881 correspondence, envelope and modeled signing proofs |
-| Witness.lean, Report.lean, Wire.lean | Receipt policy, extraction and serialized report proof |
-| Chain.lean, Check.lean | Bundle theorem and native command line |
-| audit.py, test_reports.py, test_bundle.py | Independent verifier and regression experiments |
-| evidence, conflict, results | Public release, synthetic conflict fixtures and execution logs |
+| README.md | This file. |
+| PAPER.md | The research note: the protocol, the proof boundary, provenance and modifications. Read it before citing any theorem. |
+| GyreBridge.pdf | The same note as a PDF. |
+| paper.html, paper.css, render.sh | The Pandoc template and stylesheet for that PDF, and the script that rebuilds it. |
+| gyre | Dispatcher for the portable Linux x86-64 release: verify, audit, test, demo, jury. |
+| demo.sh, issue.py | Issue a fresh chain: four workers, two threshold certificate signatures, leaf signing and staged publication. |
+| verify.sh | OpenSSL and Lean checks over evidence/. |
+| test.sh | The offline regression suite: verify.sh, both Python experiments and the native audit. |
+| compose.sh | The optional Mathlib signing proof, against a pinned Mathlib commit. |
+| audit.py | Independent receipt and report verification in Python, sharing no code with the Lean checker. |
+| test_bundle.py | Bundle substitution experiments against the packaged pins, run on copies. |
+| test_reports.py | Controlled double approvals from disposable keys, asserting the rejections. |
+| lakefile.toml, lake-manifest.json, lean-toolchain | Lean targets and the pinned toolchain, Lean 4.34.1. |
+| LICENSE-MIT | The MIT notice covering the selected Anthropic source. |
+| SHA256SUMS | Hashes of every tracked file except itself. |
+| .gitignore | Build outputs, virtual environments and demo directories. |
+
+### Proof modules
+
+| Location | Role |
+|---|---|
+| Bridge.lean | FIPS 204 and RFC 9881 correspondence, including the octets round trip the envelope rests on. |
+| Gate.lean | The release predicate over a typed issuer key and the intended TBS bytes. |
+| Compose.lean | End-to-end correctness for a key package that expands to a generated FIPS key. Needs Mathlib. |
+| Witness.lean | Roster, receipt policy and the quorum facts the bundle theorem uses. |
+| Report.lean | The conflict report structure. |
+| Wire.lean | Serialization of that report, with completeness against the parser. |
+| Chain.lean | The bundle theorem from accepted certificate and approval bytes to the artifact signature. |
+| Check.lean | The native command line, built as `jury`. |
+| Replay.lean | Replays the stored release from its bytes: both certificates, the artifact and every rejection. Built as `replay`. |
+| Theorems/Fips204/Correctness.lean | Signatures made with a generated key are accepted, FIPS 204 section 6.3. |
+| Theorems/Fips204/Ring.lean | The rings of FIPS 204 and the number-theoretic transform, in Mathlib. |
+| Theorems/Fips204/ | The two Mathlib-backed theorems, signing correctness and the ring facts it needs. |
+
+### Standards
+
+| Location | Role |
+|---|---|
+| Standards/Basic.lean, Standards/Field.lean | Definitions the documents share, and prime fields. |
+| Standards/Fips180.lean | FIPS 180-4, the Secure Hash Standard. |
+| Standards/Fips202.lean | FIPS 202, SHA-3. |
+| Standards/Fips204.lean | FIPS 204, ML-DSA. |
+| Standards/Fips204/Lemmas/ | Bits, encoding, hints, limits, NTT, norm, packing, rounding and sampling lemmas over that text. |
+| Standards/Pseudocode.lean | The pseudocode notation of FIPS 203, 204 and 205, and its lemmas. |
+| Standards/Pkix.lean | The PKIX structures that carry keys and signatures. |
+| Standards/Rfc8017.lean | PKCS #1 version 2.2. |
+| Standards/Rfc9881.lean | The ML-DSA algorithm identifiers of RFC 9881. |
+| Standards/X690.lean | DER encoding rules. |
+| Standards/Basic/*.lean, Standards/*/Fast.lean | Lemmas and bit helpers, and the executable hashes and ML-DSA the checker runs. |
+
+### Rust
+
+| Location | Role |
+|---|---|
+| rust/gyre/src/ | The protocol: committees and stored shares, dealing, products, the batched check, the lock, signing, opening a fresh key and resharing. |
+| rust/gyre/src/coordinator.rs, rust/gyre/src/conduct.rs | An honest coordinator, and its replay of a disclosed batch. Safety does not rest on this code. |
+| rust/gyre/examples/process.rs | Coordinator, bounded pipe frames, four ephemeral workers and a two-approval negative control. |
+| rust/gyre/examples/issuer.rs | The earlier single-process issuer experiment. |
+| rust/common/mldsa/ | ML-DSA for the three parameter sets, with the ring, samplers, rounding, hints and encodings laid open. |
+| rust/common/kem/ | ML-KEM-768 and ML-KEM-1024 on bytes. |
+| rust/common/ct/ | Markers that let Valgrind report a branch or an address that depends on a secret. |
+| rust/common/harness/ | Verifiers, the message meter, benchmark rows and seeds shared by tests and examples. |
+| rust/Cargo.toml, rust/Cargo.lock | Workspace pins for the crates above. |
+
+### Site (docs/ and web/)
+
+| Location | Role |
+|---|---|
+| docs/index.html | The site: verify the example, flip one byte, compare two decisions, then the protocol, pins, proofs, limits and downloads. |
+| docs/guide.html | The field guide: quick start, trust inputs, issuance, approval records, what Lean establishes, what remains outside it, rebuild and troubleshooting. |
+| docs/assets/site.css, docs/assets/site.js | Layout, type and the menu. Local fonts only. |
+| docs/assets/verifier.js | The browser verifier, built from the same public files the native tests use. Nine signature checks with Noble. |
+| docs/assets/knot.svg, docs/assets/mark.svg | The trefoil mark and the header mark. |
+| docs/assets/*-license.txt | Licences for the bundled fonts and Noble. |
+| docs/downloads/ | What the page hands out: the verification kit zip, the PDF, Wire.lean, report.bin and SHA256SUMS.txt for those four. |
+| docs/.nojekyll | Keeps Pages from running Jekyll over the directory. |
+| web/verify.js | The checks the browser runs. |
+| web/build.mjs | Bundles web/verify.js and the fixtures into docs/assets/verifier.js. |
+| web/package.json, web/package-lock.json | esbuild, @noble/hashes and @noble/post-quantum, pinned. |
+| web/export.py | Regenerates docs/downloads. |
+| web/knot.py | Draws the trefoil mark as vector linework. |
+| web/test_site.py | Playwright smoke tests over a loopback server and file URLs, at desktop and mobile widths. |
+
+### Release artifacts and packaging (evidence/, conflict/, results/, bin/, licenses/, packaging/)
+
+| Location | Role |
+|---|---|
+| evidence/ | A four-worker run signing the source of the wire proof: members, issuer key, root and leaf certificates with their TBS, signatures and votes, and the signed artifact. |
+| conflict/ | Disposable, deliberately inconsistent signers A3, B2 and C2, with their TBS, signatures and votes, and the report the audit extracts. |
+| results/ | Transcripts: portable.txt, tests.txt, proofs.txt, fresh.txt and site.txt. |
+| bin/linux-x86_64/ | The prebuilt release: jury and replay from Lean, process from Rust, helper from PyInstaller. |
+| licenses/ | Licences collected from Lean, the Rust crates, Python, cffi and OpenSSL. |
+| packaging/ | build.sh rebuilds bin/ from source, helper.py dispatches the frozen Python commands, requirements.txt pins them. |
 
 The initial commit retains the earlier single-process experiment. Its issuer example and support module remain as reference code. The default demo uses the new process example. Selected Anthropic source is distributed under LICENSE-MIT. See PAPER.md for provenance and modifications.
 
