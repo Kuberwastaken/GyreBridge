@@ -2,3 +2,7 @@ rust/target/
 .lake/
 __pycache__/
 run-*/
+web/node_modules/
+.venv/
+.freeze-*/
+.gyre.*/

@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field guide — Gyre Bridge</title>
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="logo" href="index.html"><img src="assets/mark.svg" width="38" height="38" alt="">Gyre Bridge</a>
+<button class="menu" aria-expanded="false" aria-controls="links">Menu</button><div id="links"><a href="index.html#verify">Verifier</a><a href="index.html#protocol">Protocol</a><a href="#main" aria-current="page">Docs</a><a class="paper" href="downloads/GyreBridge.pdf">Research note <span>↗</span></a></div></nav></header>
+<main id="main" class="wrap guide">
+<aside class="side"><strong>Field guide</strong><a href="#start">Quick start</a><a href="#pins">Trust inputs</a><a href="#protocol">Issuance</a><a href="#receipts">Approval records</a><a href="#conflicts">Conflict reports</a><a href="#proofs">Proofs</a><a href="#limits">Limits</a><a href="#build">Rebuild &amp; test</a><a href="#site">Website</a><a href="#trouble">Troubleshooting</a><a href="#credits">Credits</a></aside>
+<article><div class="eyebrow">Gyre Bridge &nbsp; / &nbsp; Documentation</div>
+<h1>Verify a release.</h1>
+<p>Suppose a team publishes a program. A valid signature connects the program to a key. The release manager also wants to know which members authorized the certificate for that key. Gyre Bridge adds signed approval records to an otherwise ordinary certificate chain.</p>
+<p>This example uses a real file, <a href="downloads/Wire.lean">Wire.lean</a>. The file contains a proof about the evidence format. An ephemeral leaf key signed its exact bytes. The four-member committee approved the certificates. Each member keeps its own share of the issuer key.</p>
+<p class="callout">Research software. Keep the example root out of system trust stores. Use disposable keys, test data and a local workspace.</p>
+<h2 id="start">Quick start</h2>
+<h3>In your browser</h3>
+<p>Open the <a href="index.html#verify">interactive verifier</a> and select <b>Verify signatures</b>. Change a byte and repeat. The certificate signatures and six receipts still pass, but the artifact signature fails. You can also load a local copy of the exact signed file or a matching binary report up to 1 MiB. Files stay in browser memory.</p>
+<p>The browser demo uses Noble's ML-DSA implementation with the example's public keys, TBS bytes, signatures and fixed key offsets. It checks those specific fixtures. For DER parsing and the proved acceptance predicate, use the native verifier. OpenSSL performs the separate X.509 path check in the source workflow.</p>
+<h3>With the small Linux download</h3>
+<p>Extract the <a href="downloads/GyreBridge-Verify.zip">verification kit</a> on Linux x86-64. Run these commands inside the extracted directory. No Lean installation is needed.</p>
+<pre><code>chmod +x bin/linux-x86_64/jury
+jury=bin/linux-x86_64/jury
+"$jury" evidence/members evidence/issuer.raw bundle evidence Wire.lean
+"$jury" conflict/members conflict/issuer.raw 1 audit conflict/report.bin</code></pre>
+<p>Expect a bundle acceptance message followed by the common member indices 0 and 1. The second command concerns a different, deliberately inconsistent test committee.</p>
+<h3>With the complete repository</h3>
+<p>Use Linux x86-64 with glibc 2.39 or newer, Bash and GNU coreutils for the complete prebuilt workflow. The launcher includes the Rust workers, Lean verifier, replay and a packaged Python runtime. The sample kit above contains only the verifier and public fixtures.</p>
+<pre><code>./gyre verify
+./gyre audit
+./gyre test
+./gyre demo run-example Wire.lean</code></pre>
+<p>The last command writes a new directory after the checks pass. Choose another name for subsequent runs. The supplied file is copied into the bundle. Use a small public test file. No durable private key is exported.</p>
+<h2 id="pins">Trust inputs</h2>
+<p>For real verification, get the expected public roster and issuer key through an authenticated, independent channel. An untrusted bundle could replace both. The demonstration ships its own inputs so that tests can be repeated offline.</p>
+<table><thead><tr><th>Input</th><th>Contents</th></tr></thead><tbody>
+<tr><td><code>members</code></td><td>Four distinct 2,592-byte ML-DSA-87 public keys in fixed order. Member indices start at zero.</td></tr>
+<tr><td><code>issuer.raw</code></td><td>The 1,952-byte ML-DSA-65 issuer public key.</td></tr>
+<tr><td><code>root.*</code> and <code>leaf.*</code></td><td>DER and PEM certificates, TBS bytes, signature and three approval records.</td></tr>
+<tr><td><code>artifact.sig</code></td><td>Leaf signature over the file passed to the verifier.</td></tr></tbody></table>
+<pre><code>./gyre jury pins/members pins/issuer.raw bundle run-example Wire.lean</code></pre>
+<p>Here <code>pins/</code> stands for your independently provisioned inputs. A fresh demo creates new identities and a new issuer. Old pins will fail. The artifact path can point outside the bundle so that you can check the actual file you received.</p>
+<h2 id="protocol">How issuance works</h2>
+<ol><li><b>Generate shares.</b> Four Rust child processes generate identity keys and participate in dealerless key generation. A coordinator routes bounded binary frames through pipes. No single worker is assigned the complete issuer secret.</li>
+<li><b>Choose the bytes.</b> The host assembles a certificate template. Its to-be-signed portion (TBS) contains the identity, validity, key and extensions. Workers remember a single choice per slot in memory.</li>
+<li><b>Approve and sign.</b> Members 0, 1 and 2 approve the root in slot 0. Members 0, 1 and 3 approve the leaf in slot 1. Each set produces one threshold ML-DSA-65 certificate signature and three individual ML-DSA-87 receipts. A separate two-approval request must fail.</li>
+<li><b>Sign the artifact.</b> The certified leaf signs the file using its ordinary private key. The committee authorized the certificate. A receipt is not an individual endorsement of every future file signed by that key.</li>
+<li><b>Check and publish locally.</b> The launcher runs the native acceptance predicate and replay against a staging directory. Only successful output moves to the requested directory. The source script also invokes OpenSSL.</li></ol>
+<h2 id="receipts">Approval records</h2>
+<p>Each receipt covers the 64-byte SHAKE256 output of the issuer key, a one-byte slot and the exact TBS message concatenated in that order. The signing context consists of the ASCII bytes <code>GB2</code>, the slot and a 32-byte SHAKE256 digest of the issuer key.</p>
+<p>The sidecar has three sorted records, each containing a one-byte member index and 4,627 signature bytes. Its exact size is 13,884 bytes. Missing, reordered and repeated indices are rejected. Ordinary X.509 clients do not check these records.</p>
+<h2 id="conflicts">Compare two decisions</h2>
+<p>Use the same pins and slot for both candidates. In the synthetic examples A and B have different serial numbers. C repeats A's TBS using different signing randomness. The digit after a letter names the omitted member.</p>
+<pre><code>jury=bin/linux-x86_64/jury
+"$jury" conflict/members conflict/issuer.raw 1 compare conflict/A3 conflict/B2 run-proof.bin
+cmp run-proof.bin conflict/report.bin
+"$jury" conflict/members conflict/issuer.raw 1 audit run-proof.bin
+"$jury" conflict/members conflict/issuer.raw 1 compare conflict/A3 conflict/C2 run-same.bin</code></pre>
+<p>The first comparison writes a report. The last comparison prints <code>same TBS, no report</code> and writes nothing. Use fresh destination paths. Compare only candidates whose slot represents a mutually exclusive choice.</p>
+<h3>Binary report layout</h3>
+<table><thead><tr><th>Bytes, end excluded</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>0–2</td><td>Two member indices</td></tr><tr><td>2–130</td><td>Two 64-byte commitments</td></tr><tr><td>130–9,384</td><td>First member's left and right signatures</td></tr><tr><td>9,384–18,638</td><td>Second member's left and right signatures</td></tr></tbody></table>
+<p>The <a href="downloads/report.bin">standalone report</a> proves four verification results for distinct commitments under two keys. It omits the certificates. To establish which certificates were accepted, inspect the original candidates as well. A recognizable commitment can still reveal information about a likely message.</p>
+<h2 id="proofs">What Lean establishes</h2>
+<p>Each theorem describes the Lean model or an executable predicate. The main results are conditional on their stated inputs. The <a href="downloads/GyreBridge.pdf">research note</a> sets out the claims and experiment design.</p>
+<table><thead><tr><th>Source</th><th>Result</th></tr></thead><tbody>
+<tr><td>Bridge and Gate</td><td>The modeled envelope preserves verification. Accepted bytes match the encoded certificate and raw signature check.</td></tr>
+<tr><td>Witness</td><td>Two accepted quorums share at least two distinct verification keys. Agreement requires an explicit consistency premise.</td></tr>
+<tr><td>Report and Wire</td><td>Distinct commitments yield verifying evidence that survives serialization. Identical TBS messages produce no report.</td></tr>
+<tr><td>Chain</td><td>Bundle acceptance connects the two witnessed certificates and embedded leaf key to the external artifact signature.</td></tr>
+<tr><td>Compose</td><td>Successful modeled signing with a consistent generated key implies modeled verification. This proof uses Mathlib.</td></tr></tbody></table>
+<h2 id="limits">What remains outside the proof</h2>
+<p>The Rust signing protocol, operating system, random sources, compiler, file I/O and generated binaries are outside the Lean proof. Workers share a host and operating system account. The example has no network authentication, durable approval history, rollback protection or independent human authorization.</p>
+<p>Approval signatures identify verification keys. They do not attribute actions to people or prove which shares participated in a threshold signature. A production system would also need independently managed pins, persistent identifiers, a certificate policy, revocation and current-time validation. The OpenSSL replay uses a fixed instant within the test certificates’ validity period.</p>
+<h2 id="build">Rebuild and test</h2>
+<p>Tested with Linux x86-64, Lean and Lake 4.34.1, Rust 1.99.1, Python 3.12, cryptography 50.0.0 and OpenSSL 3.5.10. The source workflow needs C build tools, Cargo dependencies and standard shell utilities. Run these commands in the full repository.</p>
+<pre><code>python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r packaging/requirements.txt
+lake build jury replay
+bash test.sh
+bash demo.sh run-source Wire.lean</code></pre>
+<p>Run <code>bash compose.sh</code> for the additional modeled signing proof. It needs several GB of disk and Mathlib. Set <code>MATHLIB</code> to an absolute checkout path with the pinned revision and cache to avoid a network fetch. Run <code>bash packaging/build.sh</code> to replace the bundled binaries using the active Python environment. The full native package is Linux-specific.</p>
+<p>Tests include real issuance, an insufficient-approval control, ten bundle substitutions, all 16 ordered quorum pairs, and a byte-for-byte comparison of Lean and Python reports. The conflict fixtures were constructed using separate, disposable keys for the experiment.</p>
+<h2 id="site">Run the website</h2>
+<p>Open <code>docs/index.html</code> directly or serve the directory locally. The site is static, uses relative paths and includes its fonts, example data and verifier. It needs no server-side code or cloud account.</p>
+<pre><code>python3 -m http.server 8000 --bind 127.0.0.1 --directory docs</code></pre>
+<p>For GitHub Pages, the prepared publishing source is the <code>/docs</code> folder on <code>main</code>. The repository has no automatic deployment. If you choose to host it, follow the <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">Pages publishing guide</a>. Regenerate the browser verifier and downloads after changing the evidence or native build.</p>
+<pre><code>npm ci --prefix web --ignore-scripts
+node web/build.mjs
+python3 web/knot.py
+python3 web/export.py</code></pre>
+<h2 id="trouble">Troubleshooting</h2>
+<h3>Permission denied after extraction</h3><p>Extract the archive to a filesystem that allows executable files. If the archive utility dropped the executable bits, restore them with <code>chmod +x gyre bin/linux-x86_64/*</code>. The packaged Python helper needs an executable temporary directory.</p>
+<h3>Bundle rejected</h3><p>Confirm the pins belong to this issuance and the external file is byte-for-byte identical to the signed file. Line ending changes matter. An independent audit should never replace its trusted inputs with files from an untrusted bundle to make a check pass.</p>
+<h3>Unsupported operating system</h3><p>The static site works in modern desktop and mobile browsers. Use the Linux build in a compatible environment for the complete workflow. There are no bundled macOS or Windows executables.</p>
+<h2 id="credits">Sources and credits</h2>
+<p>The project uses selected modules from Anthropic’s <i>crypto-notes</i>, revision <code>a9d52cd52f439085d5bcb306a8c318cd258878e9</code>. See the included MIT license and third-party notices. The website uses <a href="assets/noble-license.txt">Noble</a>, <a href="assets/inter-license.txt">Inter</a>, <a href="assets/lora-license.txt">Lora</a> and <a href="assets/dm-mono-license.txt">DM Mono</a>. The trefoil is a parametric drawing.</p>
+<a class="textlink" href="#top">Back to top <span>↑</span></a></article></main>
+<footer class="wrap"><a class="logo" href="index.html"><img width="28" height="28" src="assets/mark.svg" alt="">Gyre Bridge</a><span>Research prototype · Local demonstration</span><a href="index.html#downloads">Downloads</a></footer></body></html>

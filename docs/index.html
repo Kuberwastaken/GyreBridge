@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gyre Bridge — Witnessed post-quantum signatures</title>
+<meta name="description" content="Explore a four-party ML-DSA issuer, verify a signed release in your browser and inspect the Lean proofs.">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/verifier.js"></script><script defer src="assets/site.js"></script>
+</head>
+<body id="top"><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="logo" href="index.html"><img src="assets/mark.svg" width="38" height="38" alt="">Gyre Bridge</a>
+<button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<div id="links"><a href="#verify">Verifier</a><a href="#protocol">Protocol</a><a href="guide.html">Docs</a><a class="paper" href="downloads/GyreBridge.pdf">Research note <span>↗</span></a></div></nav></header>
+<main id="main">
+<div class="wrap hero">
+<div class="intro"><div class="eyebrow"><i></i> Post-quantum cryptography</div>
+<h1>Who approved<br>this <em>release?</em></h1>
+<p>Gyre Bridge lets you check which members approved a software release’s certificate. Three of four signers authorize it, and anyone with the public keys can verify the evidence.</p>
+<div class="actions"><a class="btn" href="#verify">Try the verifier <span>↓</span></a><a class="textlink" href="guide.html">Read the docs <span>→</span></a></div>
+</div>
+<figure class="art" aria-label="Decorative mathematical illustration of a trefoil knot"><b></b><b></b><b></b><b></b><img src="assets/knot.svg" alt="" width="561" height="577"><figcaption>Fig. 01 &nbsp; / &nbsp; Trefoil</figcaption></figure>
+</div>
+<div class="wrap facts">
+<div><strong>3 of 4</strong><small>Approval threshold</small></div>
+<div><strong>ML-DSA-65</strong><small>Certificate signatures</small></div>
+<div><strong>Lean 4</strong><small>Machine-checked proofs</small></div>
+<div><strong>18,638 B</strong><small>Conflict report</small></div>
+</div>
+<section class="wrap section split" id="verify">
+<div><div class="eyebrow">01 &nbsp; / &nbsp; Interactive verifier</div><h2>Check the<br>evidence.</h2>
+<p>Run real signature checks on the bundled examples. Change one byte and run the check again to see what fails.</p>
+<p class="fine">Everything runs in your browser. The examples include their own public keys. For an independent audit, use trusted keys and the <a href="guide.html#pins">native checker</a>.</p></div>
+<div class="lab">
+<div class="tabs" role="group" aria-label="Example"><button data-mode="file" aria-pressed="true">Signed release</button><button data-mode="report" aria-pressed="false">Conflict report</button></div>
+<div class="inside">
+<div class="file"><div><strong id="filename">Wire.lean</strong><small id="fileinfo">2,774 bytes · Lean proof source</small></div><a id="download" href="downloads/Wire.lean" download aria-label="Download sample">↓</a></div>
+<div class="options"><label><input id="tamper" type="checkbox"> Change one byte</label><label class="load">Load local file<input id="local" type="file"></label></div>
+<div id="checks" aria-live="polite"></div>
+<div class="run"><button class="btn" id="run">Verify signatures <span>→</span></button><button class="reset" id="reset">Reset</button></div>
+<div id="result" role="status">Ready to verify</div>
+</div><noscript>Enable JavaScript to run signature checks.</noscript></div>
+</section>
+<section class="tint" id="protocol"><div class="wrap section"><div class="eyebrow">02 &nbsp; / &nbsp; Protocol</div><h2>From approval to artifact.</h2>
+<div class="steps"><article><small>01 / Committee</small><h3>Make the issuer key</h3><p>Four local workers generate a shared signing key. Each holds a share in its own process. The coordinator routes the messages.</p></article>
+<article><small>02 / Issuance</small><h3>Record the decision</h3><p>Three members approve each certificate. They also sign individual receipts with ML-DSA-87 so the decision can be checked later.</p></article>
+<article><small>03 / Verification</small><h3>Follow the signatures</h3><p>The checker validates both sets of receipts, verifies the certificate signatures and uses the leaf key to check the exact file.</p></article></div>
+<a class="textlink" href="guide.html#protocol">Explore the protocol <span>→</span></a></div></section>
+<section class="wrap section split" id="quorum"><div><div class="eyebrow">03 &nbsp; / &nbsp; Quorum explorer</div><h2>Two decisions.<br>Who signed both?</h2><p>Any two groups of three drawn from the same four members share at least two members. Choose the absent member for each decision to explore all 16 cases.</p><p class="fine">This model illustrates the selection rule. The <a href="#verify" id="openReport">conflict report example</a> checks four actual signatures from disposable test keys.</p></div>
+<div class="matrix"><div class="selectors"><label>Absent from A<select id="a" aria-label="Absent from A"></select></label><label>Absent from B<select id="b" aria-label="Absent from B"></select></label></div>
+<table><thead><tr><th>Member</th><th>Decision A</th><th>Decision B</th></tr></thead><tbody id="members"></tbody></table><p id="common" role="status"></p></div>
+</section>
+<div class="dark" id="downloads"><div class="wrap section split"><div><div class="eyebrow">04 &nbsp; / &nbsp; Downloads</div><h2>Verify it offline.</h2><p>Run the native Lean checker against the public examples. The Linux kit includes the compiled verifier, signed release and conflict fixtures.</p></div><div class="resources">
+<a href="downloads/GyreBridge-Verify.zip" download>Verification kit <small>Linux x86-64 · ZIP ↓</small></a>
+<a href="downloads/GyreBridge.pdf">Research note <small>4 pages · PDF ↗</small></a>
+<a href="downloads/SHA256SUMS.txt">Download checksums <small>SHA-256 ↗</small></a>
+<a href="guide.html#limits">Security assumptions <small>Docs →</small></a></div></div></div>
+</main>
+<footer class="wrap"><a class="logo" href="#top"><img width="28" height="28" src="assets/mark.svg" alt="">Gyre Bridge</a><span>Research prototype · Local demonstration</span><a href="guide.html#credits">Sources &amp; credits</a></footer>
+</body></html>
