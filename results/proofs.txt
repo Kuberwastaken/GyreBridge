@@ -4,5 +4,17 @@ info: Bridge.lean:30:0: 'GyreBridge.bridge' depends on axioms: [propext, Classic
 info: Gate.lean:48:0: 'GyreBridge.release_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Gate.lean:49:0: 'GyreBridge.unique_der' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Gate.lean:91:0: 'bytes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [25/36] Built Standards.Fips204.Lemmas.Norm (697ms)
+✔ [26/36] Built Standards.Basic.Lsb (762ms)
+✔ [27/36] Built Standards.Fips204.Lemmas.Ball (1.0s)
+✔ [28/36] Built Standards.Fips204.Lemmas.Rounding (2.4s)
+✔ [29/36] Built Standards.Fips204.Lemmas.Bits (5.2s)
+✔ [30/36] Built Standards.Fips204.Lemmas.External (584ms)
+✔ [31/36] Built Standards.Fips204.Lemmas.Limits (1.0s)
+✔ [32/36] Built Standards.Fips204.Lemmas.Hints (1.7s)
+✔ [33/36] Built Standards.Fips204.Lemmas.Packing (1.7s)
+✔ [34/36] Built Standards.Fips204.Lemmas.Encoding (668ms)
+✔ [35/36] Built Standards.Fips204.Lemmas.NTT (10s)
+✔ [36/36] Built Standards.Fips204.Lemmas (149ms)
 Build completed successfully (36 jobs).
 'GyreBridge.sign_verify' depends on axioms: [propext, Classical.choice, Quot.sound]

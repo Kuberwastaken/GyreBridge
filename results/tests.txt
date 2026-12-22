@@ -2,25 +2,74 @@ OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
 evidence/leaf.pem: OK
 Signature Verified Successfully
 OpenSSL rejected the changed artifact
-ℹ [22/56] Replayed Bridge
+✔ [2/56] Built Standards.Basic.Recompile (333ms)
+✔ [3/56] Built Standards.Basic.Recompile:c.o (121ms)
+✔ [4/56] Built Standards.Basic (523ms)
+✔ [5/56] Built Standards.Pseudocode (354ms)
+✔ [6/56] Built Standards.Field (341ms)
+✔ [7/56] Built Standards.Basic:c.o (315ms)
+✔ [8/56] Built Standards.Pseudocode:c.o (120ms)
+✔ [9/56] Built Standards.Field:c.o (326ms)
+✔ [10/56] Built Standards.Basic.Lemmas (1.3s)
+✔ [11/56] Built Standards.Basic.Lemmas:c.o (48ms)
+✔ [12/56] Built Standards.X690 (1.5s)
+✔ [13/56] Built Standards.Pseudocode.Lemmas (394ms)
+✔ [14/56] Built Standards.Pseudocode.Lemmas:c.o (90ms)
+✔ [15/56] Built Standards.X690:c.o (756ms)
+✔ [16/56] Built Standards.Fips202 (2.4s)
+✔ [17/56] Built Standards.Fips202:c.o (432ms)
+✔ [18/56] Built Standards.Fips202.Lemmas (1.5s)
+✔ [19/56] Built Standards.Fips202.Lemmas:c.o (148ms)
+✔ [20/56] Built Standards.Fips180 (5.3s)
+✔ [21/56] Built Standards.Fips180:c.o (673ms)
+✔ [22/56] Built Standards.Fips202.Fast (6.5s)
+✔ [23/56] Built Standards.Fips202.Functions (175ms)
+✔ [24/56] Built Standards.Fips202.Functions:c.o (38ms)
+✔ [25/56] Built Standards.Fips202.Fast:c.o (639ms)
+✔ [26/56] Built Standards.Fips180.Lemmas (9.6s)
+✔ [27/56] Built Standards.Fips180.Lemmas:c.o (183ms)
+✔ [28/56] Built Standards.Fips180.Fast (7.8s)
+✔ [29/56] Built Standards.Fips180.Fast:c.o (396ms)
+✔ [30/56] Built Standards.Rfc8017 (1.9s)
+✔ [31/56] Built Standards.Pkix (477ms)
+✔ [32/56] Built Standards.Pkix:c.o (357ms)
+✔ [33/56] Built Standards.Rfc8017:c.o (1.3s)
+✔ [34/56] Built Standards.Fips204 (4.6s)
+✔ [35/56] Built Standards.Fips204.Lemmas.Sampling (1.4s)
+✔ [36/56] Built Standards.Fips204:c.o (1.5s)
+✔ [37/56] Built Standards.Fips204.Lemmas.Sampling:c.o (141ms)
+✔ [38/56] Built Standards.Fips204.Fast (452ms)
+✔ [39/56] Built Standards.Fips204.Fast:c.o (255ms)
+✔ [40/56] Built Standards.Rfc9881 (462ms)
+ℹ [41/56] Built Bridge (180ms)
 info: Bridge.lean:30:0: 'GyreBridge.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [23/56] Replayed Gate
+✔ [42/56] Built Bridge:c.o (47ms)
+ℹ [43/56] Built Gate (289ms)
 info: Gate.lean:48:0: 'GyreBridge.release_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Gate.lean:49:0: 'GyreBridge.unique_der' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Gate.lean:91:0: 'bytes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [24/56] Replayed Witness
+✔ [44/56] Built Gate:c.o (261ms)
+ℹ [45/56] Built Witness (369ms)
 info: Witness.lean:105:0: 'Witness.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Witness.lean:106:0: 'Witness.extract_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Witness.lean:107:0: 'Witness.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [25/56] Replayed Report
+ℹ [46/56] Built Report (276ms)
 info: Report.lean:61:0: 'Witness.report_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Report.lean:62:0: 'Witness.report_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Report.lean:63:0: 'Witness.no_report_same_message' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [26/56] Replayed Wire
+ℹ [47/56] Built Chain (345ms)
+info: Chain.lean:75:0: 'Chain.bundle_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [48/56] Built Report:c.o (104ms)
+✔ [49/56] Built Standards.Rfc9881:c.o (1.3s)
+✔ [50/56] Built Witness:c.o (483ms)
+✔ [51/56] Built Chain:c.o (122ms)
+ℹ [52/56] Built Wire (282ms)
 info: Wire.lean:41:0: 'wire_roundtrip' depends on axioms: [propext]
 info: Wire.lean:66:0: 'wire_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [27/56] Replayed Chain
-info: Chain.lean:75:0: 'Chain.bundle_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [53/56] Built Wire:c.o (75ms)
+✔ [54/56] Built Check (236ms)
+✔ [55/56] Built Check:c.o (216ms)
+✔ [56/56] Built jury:exe (199ms)
 Build completed successfully (56 jobs).
 bundle accepted: pinned issuer, two witnessed certificates and signed artifact
 root: DER decoded, TBS and signature matched, release accepted
