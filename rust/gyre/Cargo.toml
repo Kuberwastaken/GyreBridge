@@ -17,6 +17,7 @@ zeroize.workspace = true
 testing = []
 
 [dev-dependencies]
+getrandom.workspace = true
 harness.workspace = true
 
 [lints]
