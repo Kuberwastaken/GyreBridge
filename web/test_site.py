@@ -5,6 +5,7 @@ from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
+if not Path(os.getenv("TMPDIR","/tmp")).is_dir(): os.environ["TMPDIR"]=str(root)
 site=root/'docs'
 class Pages(SimpleHTTPRequestHandler):
     def translate_path(self,path):
