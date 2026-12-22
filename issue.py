@@ -48,5 +48,5 @@ with subprocess.Popen([sys.argv[1],out], stdin=subprocess.PIPE,stdout=subprocess
     if proc.stdout.readline().strip() != "DENIED": raise RuntimeError("quorum test failed")
     print("Two approvals returned Event::Failed (no signature)")
     if proc.wait(): raise RuntimeError("issuer exit")
-(out/'artifact').write_bytes(b'Example release signed by the certified leaf.\n')
+(out/'artifact').write_bytes(Path(sys.argv[3]).read_bytes() if len(sys.argv) == 4 else b'Example release signed by the certified leaf.\n')
 (out/'artifact.sig').write_bytes(leaf.sign((out/'artifact').read_bytes()))

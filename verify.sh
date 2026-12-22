@@ -12,6 +12,7 @@ for role in root leaf; do
   openssl x509 -in "$dir/$role.pem" -pubkey -noout > "$tmp/$role.pub"
 done
 openssl pkey -pubin -in "$tmp/root.pub" -outform DER | cmp - "$dir/issuer.spki"
+tail -c 1952 "$dir/issuer.spki" | cmp - "$dir/issuer.raw"
 openssl pkeyutl -verify -rawin -pubin -inkey "$tmp/leaf.pub" -in "$dir/artifact" -sigfile "$dir/artifact.sig"
 cat "$dir/artifact" > "$tmp/changed"
 echo altered >> "$tmp/changed"
@@ -20,5 +21,8 @@ if openssl pkeyutl -verify -rawin -pubin -inkey "$tmp/leaf.pub" -in "$tmp/change
   exit 1
 fi
 echo 'OpenSSL rejected the changed artifact'
-lake build Gate
+lake build jury
+for spec in 0:root 1:leaf; do
+  .lake/build/bin/jury "$dir/members" "$dir/issuer.raw" "${spec%:*}" check "$dir/${spec#*:}"
+done
 lake env lean -s65536 --run Replay.lean "$dir"
