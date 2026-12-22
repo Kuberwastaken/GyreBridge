@@ -20,3 +20,6 @@ name = "Wire"
 [[lean_exe]]
 name = "jury"
 root = "Check"
+
+[[lean_lib]]
+name = "Chain"

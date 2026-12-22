@@ -1,4 +1,5 @@
 import Wire
+import Chain
 open Standards Witness
 
 def bytes (file : String) : IO Bytes := do
@@ -19,6 +20,13 @@ def audit (r k : Bytes) (s : Byte) (b : Bytes) : IO Unit := do
   IO.println s!"verified distinct approvals under member indices {p.i.val} {p.j.val}"
 
 def main (args : List String) : IO Unit := do
+  if let [raw,pk,"bundle",dir,msg] := args then
+    let root ← readCandidate (dir ++ "/root")
+    let leaf ← readCandidate (dir ++ "/leaf")
+    unless Chain.bundle (← bytes raw) (← bytes pk) root leaf (← bytes msg) (← bytes (dir ++ "/artifact.sig")) do
+      throw (IO.userError "bundle rejected")
+    IO.println "bundle accepted: pinned issuer, two witnessed certificates and signed artifact"
+    return
   let raw :: pk :: slot :: action := args | throw (IO.userError "members issuer.raw slot action")
   let some n := slot.toNat? | throw (IO.userError "invalid slot")
   let r ← bytes raw

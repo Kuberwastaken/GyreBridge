@@ -22,7 +22,5 @@ if openssl pkeyutl -verify -rawin -pubin -inkey "$tmp/leaf.pub" -in "$tmp/change
 fi
 echo 'OpenSSL rejected the changed artifact'
 lake build jury
-for spec in 0:root 1:leaf; do
-  .lake/build/bin/jury "$dir/members" "$dir/issuer.raw" "${spec%:*}" check "$dir/${spec#*:}"
-done
+.lake/build/bin/jury "$dir/members" "$dir/issuer.raw" bundle "$dir" "$dir/artifact"
 lake env lean -s65536 --run Replay.lean "$dir"
