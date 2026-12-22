@@ -1,4 +1,37 @@
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+evidence/leaf.pem: OK
+Signature Verified Successfully
+OpenSSL rejected the changed artifact
+ℹ [22/56] Replayed Bridge
+info: Bridge.lean:30:0: 'GyreBridge.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [23/56] Replayed Gate
+info: Gate.lean:48:0: 'GyreBridge.release_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Gate.lean:49:0: 'GyreBridge.unique_der' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Gate.lean:91:0: 'bytes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [24/56] Replayed Witness
+info: Witness.lean:105:0: 'Witness.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Witness.lean:106:0: 'Witness.extract_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Witness.lean:107:0: 'Witness.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [25/56] Replayed Report
+info: Report.lean:61:0: 'Witness.report_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Report.lean:62:0: 'Witness.report_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Report.lean:63:0: 'Witness.no_report_same_message' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [26/56] Replayed Wire
+info: Wire.lean:41:0: 'wire_roundtrip' depends on axioms: [propext]
+info: Wire.lean:66:0: 'wire_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [27/56] Replayed Chain
+info: Chain.lean:75:0: 'Chain.bundle_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (56 jobs).
+bundle accepted: pinned issuer, two witnessed certificates and signed artifact
+root: DER decoded, TBS and signature matched, release accepted
+root: changed signature, trailing byte and mismatched TBS rejected
+leaf: DER decoded, TBS and signature matched, release accepted
+leaf: changed signature, trailing byte and mismatched TBS rejected
+leaf key extracted from certificate, artifact verified, changed artifact rejected
+Pinned bundle accepted. Ten substitutions rejected. Six receipts independently verified.
 Python verified 16 quorum pairs and 12 approval sets
 Python rejected 16 report mutations or wrong inputs
 Native Lean and Python produced identical reports for all 16 pairs
 Lean conflict, replay, mutation, and independent wire comparison passed
+Verified common members (0, 1)
+verified distinct approvals under member indices 0 1
