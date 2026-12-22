@@ -1,0 +1,82 @@
+[workspace]
+resolver = "3"
+members = ["gyre","common/*"]
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT OR CC0-1.0"
+publish = false
+
+[workspace.dependencies]
+ct = { path = "common/ct" }
+harness = { path = "common/harness" }
+kem = { path = "common/kem", package = "kem-bytes" }
+mldsa = { path = "common/mldsa" }
+
+aes = { version = "0.9.4", features = ["zeroize"] }
+aws-lc-rs = "1.19"
+blst = "0.3.17"
+commonware-codec = "2026.10.0"
+commonware-cryptography = "2026.10.0"
+commonware-math = "2026.10.0"
+commonware-parallel = "2026.10.0"
+commonware-utils = "2026.10.0"
+curve25519-dalek = "5.1"
+ed25519-dalek = "3.0"
+fips204 = "0.5"
+getrandom = "0.4"
+libc = "0.2"
+# With no default feature these two put no value in a box, so common/kem can overwrite all that ml-kem forms.
+ml-dsa = { version = "0.1.2", default-features = false }
+ml-kem = { version = "0.3.4", default-features = false, features = ["zeroize"] }
+num-bigint = "0.5"
+num-traits = "0.2"
+rand_chacha = "0.10"
+pin-project-lite = "0.2"
+rayon = "1.12"
+rustix = { version = "1.1", features = ["time"] }
+rustls-pki-types = "1.12"
+rustls-webpki = { version = "0.103.16", features = ["aws-lc-rs"] }
+sha2 = "0.11"
+sha3 = "0.12"
+subtle = { version = "2.6", default-features = false }
+shake = "0.1"
+zeroize = { version = "1.9", default-features = false, features = ["alloc"] }
+
+# What check.sh runs beside the default build.
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(valgrind)", "cfg(adapter)", "cfg(lean)", 'cfg(feature, values("cheat", "clmul", "gf128", "gf192", "gf256", "vector"))'] }
+
+[workspace.lints.clippy]
+# Loops go by index, and lengths are compared by hand, since these forms translate to Lean.
+needless_range_loop = "allow"
+manual_memcpy = "allow"
+manual_range_contains = "allow"
+manual_flatten = "allow"
+manual_map = "allow"
+manual_unwrap_or = "allow"
+manual_unwrap_or_default = "allow"
+manual_find = "allow"
+explicit_counter_loop = "allow"
+question_mark = "allow"
+vec_init_then_push = "allow"
+too_many_arguments = "allow"
+
+[profile.release]
+overflow-checks = true
+
+# Crates from crates.io are built as their users build them.
+[profile.release.package."*"]
+overflow-checks = false
+
+# This crate holds no arithmetic but the generic code of ml-kem.
+[profile.release.package.kem-bytes]
+overflow-checks = false
+
+# The protocols are too slow to test without optimization.
+[profile.dev]
+opt-level = 3
+debug = false

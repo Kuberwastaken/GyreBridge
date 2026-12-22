@@ -1,0 +1,23 @@
+[package]
+name = "gyre"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+ct.workspace = true
+kem.workspace = true
+mldsa.workspace = true
+zeroize.workspace = true
+
+[features]
+# Lets tests sign under the contexts of the protocol, as a corrupt party can. No deployment may set it.
+testing = []
+
+[dev-dependencies]
+harness.workspace = true
+
+[lints]
+workspace = true

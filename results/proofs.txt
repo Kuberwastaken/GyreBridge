@@ -1,0 +1,8 @@
+ℹ [22/36] Replayed Bridge
+info: Bridge.lean:30:0: 'GyreBridge.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [23/36] Replayed Gate
+info: Gate.lean:48:0: 'GyreBridge.release_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Gate.lean:49:0: 'GyreBridge.unique_der' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Gate.lean:91:0: 'bytes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (36 jobs).
+'GyreBridge.sign_verify' depends on axioms: [propext, Classical.choice, Quot.sound]

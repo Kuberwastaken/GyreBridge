@@ -1,0 +1,16 @@
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+evidence/leaf.pem: OK
+Signature Verified Successfully
+OpenSSL rejected the changed artifact
+ℹ [22/24] Replayed Bridge
+info: Bridge.lean:30:0: 'GyreBridge.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [23/24] Built Gate (338ms)
+info: Gate.lean:48:0: 'GyreBridge.release_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Gate.lean:49:0: 'GyreBridge.unique_der' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Gate.lean:91:0: 'bytes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (24 jobs).
+root: DER decoded, TBS and signature matched, release accepted
+root: changed signature, trailing byte and mismatched TBS rejected
+leaf: DER decoded, TBS and signature matched, release accepted
+leaf: changed signature, trailing byte and mismatched TBS rejected
+leaf key extracted from certificate, artifact verified, changed artifact rejected

@@ -1,0 +1,8 @@
+# LLVM may turn a conditional move into a jump where it expects a gain. On a secret, that jump shows in the time.
+[target.'cfg(target_arch = "x86_64")']
+rustflags = ["-Cllvm-args=-x86-cmov-converter=false"]
+
+# On AArch64 these flags turn off two passes that make selections into jumps. The first, CodeGenPrepare, also jumps on
+# whether the operands of a checked 128-bit product fit 64 bits.
+[target.'cfg(target_arch = "aarch64")']
+rustflags = ["-Cllvm-args=-disable-cgp", "-Cllvm-args=-aarch64-select-opt=false"]

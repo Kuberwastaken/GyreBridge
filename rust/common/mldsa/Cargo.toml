@@ -1,0 +1,20 @@
+[package]
+name = "mldsa"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+ct.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+fips204.workspace = true
+harness.workspace = true
+sha2.workspace = true
+sha3.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,9 @@
+name = "GyreBridge"
+defaultTargets = ["Gate", "Standards.Fips204.Lemmas"]
+[[lean_lib]]
+name = "Standards"
+globs = ["Standards.+"]
+[[lean_lib]]
+name = "Bridge"
+[[lean_lib]]
+name = "Gate"
