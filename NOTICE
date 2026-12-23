@@ -1,0 +1,37 @@
+GyreBridge
+Copyright (c) 2026 Kuber Mehta
+
+GyreBridge is distributed under the MIT License; see LICENSE-MIT.
+
+Third-party notice
+------------------
+
+Parts of this repository are derived from Anthropic's crypto-notes, revision
+a9d52cd52f439085d5bcb306a8c318cd258878e9
+(https://github.com/anthropics/crypto-notes), notes/000001-threshold-ml-dsa and
+notes/000014-standards. Those parts remain Copyright (c) 2026 Anthropic PBC and
+remain under the MIT License. The MIT terms are reproduced in LICENSE-MIT and
+apply to them unchanged.
+
+Unchanged copies (81 files):
+  Standards/  all 32 files
+  Theorems/   all 2 files
+  rust/       47 files: every file under rust/ except the six modified and two
+              new files listed below
+
+Modified copies (6 files):
+  rust/Cargo.lock
+  rust/Cargo.toml
+  rust/common/harness/src/seed.rs
+  rust/common/mldsa/Cargo.toml
+  rust/gyre/Cargo.toml
+  rust/gyre/examples/support/net.rs
+
+New files inside the derived trees (2):
+  rust/gyre/examples/issuer.rs
+  rust/gyre/examples/process.rs
+
+Everything else in this repository, including the Lean modules at the root
+(Bridge, Chain, Check, Compose, Gate, Replay, Report, Wire, Witness), docs/,
+the scripts, the fixtures and the packaging, is original work by Kuber Mehta
+and is covered by LICENSE-MIT under his copyright.
