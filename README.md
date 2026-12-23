@@ -96,7 +96,7 @@ Every path a reader is likely to want, and when to open it. All paths are from t
 | test_bundle.py | Bundle substitution experiments against the packaged pins, run on copies. |
 | test_reports.py | Controlled double approvals from disposable keys, asserting the rejections. |
 | lakefile.toml, lake-manifest.json, lean-toolchain | Lean targets and the pinned toolchain, Lean 4.34.1. |
-| LICENSE-MIT | The MIT notice covering the selected Anthropic source. |
+| LICENSE-MIT | The MIT licence, copyright Kuber Mehta. The upstream notice for the derived files is in NOTICE. |
 | SHA256SUMS | Hashes of every tracked file except itself. |
 | .gitignore | Build outputs, virtual environments and demo directories. |
 
@@ -177,7 +177,7 @@ Every path a reader is likely to want, and when to open it. All paths are from t
 | licenses/ | Licences collected from Lean, the Rust crates, Python, cffi and OpenSSL. |
 | packaging/ | build.sh rebuilds bin/ from source, helper.py dispatches the frozen Python commands, requirements.txt pins them. |
 
-The initial commit retains the earlier single-process experiment. Its issuer example and support module remain as reference code. The default demo uses the new process example. Selected Anthropic source is distributed under LICENSE-MIT. See PAPER.md for provenance and modifications.
+The initial commit retains the earlier single-process experiment. Its issuer example and support module remain as reference code. The default demo uses the new process example. The selected Anthropic source stays under the MIT licence, with its copyright notice in NOTICE; LICENSE-MIT carries Kuber Mehta's copyright. See PAPER.md for provenance and modifications.
 
 ## Reproduction notes
 
