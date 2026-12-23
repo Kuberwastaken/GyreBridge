@@ -6,6 +6,13 @@
 
 ## Start here
 
+Clone the repository and work from its root.
+
+```bash
+git clone https://github.com/Kuberwastaken/GyreBridge.git
+cd GyreBridge
+```
+
 Open `docs/index.html` in a browser. There is no server or build step. Verify the example, flip one byte and verify again. The browser checks nine signatures against bundled examples with Noble. Use the native CLI for the full Lean predicate and your own trust inputs. The two verification routes have different scopes.
 
 For the compiled workflow use a Linux x86-64 host with glibc 2.39 or newer, Bash, GNU coreutils and an executable temporary directory. Run these commands from the repository root. No Lean, Cargo, npm or Python installation is required for this path.
@@ -19,7 +26,7 @@ For the compiled workflow use a Linux x86-64 host with glibc 2.39 or newer, Bash
 
 The demo needs a fresh output path. It publishes a local directory containing the public keys, signed certificates, receipts and **a copy of the selected file**. Use disposable inputs. No test root belongs in a system trust store. Compare a bundle with independently authenticated pins before trusting it. The example includes its own pins for reproducibility.
 
-The ZIP contains a local Git checkout on `main`. If an archive tool drops executable bits, run `chmod +x gyre bin/linux-x86_64/*`. The alternative Git bundle preserves history and executable file modes. Clone it with `git clone GyreBridge.bundle GyreBridge` and change into the new directory. Neither delivery requires a hosting account.
+A clone keeps the executable bits on `gyre` and `bin/linux-x86_64/*`. The only archive in the tree is `docs/downloads/GyreBridge-Verify.zip`, the small Linux verification download the website links to; it is not a copy of the repository.
 
 ## What to look for
 
